@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LockTalk — Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-logo">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="#E83E83"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#E83E83" stroke-width="2.2" fill="none"/></svg>
+    <span style="font-size:19px;font-weight:800">LockTalk</span>
+  </div>
+
+  <div class="auth-card">
+    <h1>Initialize Identity</h1>
+    <p class="auth-hint">Stage 1 preview — key generation is simulated here; Stage 2 wires this to real Web Crypto.</p>
+
+    <div class="field">
+      <label for="name">Display Name</label>
+      <input id="name" type="text" placeholder="Brett Adams">
+    </div>
+    <div class="field">
+      <label for="uid">Unique User ID</label>
+      <input id="uid" type="text" placeholder="smith.matrix">
+      <small>This will be your universal routing address.</small>
+    </div>
+    <div class="field">
+      <label for="pw">Master Password</label>
+      <input id="pw" type="password" placeholder="Strong password">
+      <small>Protects your local zero-knowledge vault.</small>
+    </div>
+
+    <p id="error" class="error-text" hidden></p>
+    <div id="success" class="success-box" hidden>✓ Key pair generated locally (simulated in Stage 1).</div>
+    <button id="genBtn" class="btn btn-primary" style="width:100%">Generate Key Pairs</button>
+
+    <p class="switch-link">Already initialized? <a href="login.html">Login</a></p>
+  </div>
+  <p class="back-link"><a href="index.html">← Back to Overview</a></p>
+</div>
+
+<script>
+  const err = document.getElementById('error');
+  const ok = document.getElementById('success');
+  const btn = document.getElementById('genBtn');
+  btn.addEventListener('click', () => {
+    const name = document.getElementById('name').value.trim();
+    const uid = document.getElementById('uid').value.trim();
+    const pw = document.getElementById('pw').value;
+    err.hidden = true; ok.hidden = true;
+    if (!name || !uid || !pw) { err.textContent = 'All fields are required.'; err.hidden = false; return; }
+    if (pw.length < 8) { err.textContent = 'Master password must be at least 8 characters.'; err.hidden = false; return; }
+    btn.disabled = true; btn.textContent = 'Generating keys…';
+    setTimeout(() => {
+      btn.hidden = true;
+      ok.hidden = false;
+      // Stage 1: no real cryptography yet — see project README for the staged plan.
+    }, 500);
+  });
+</script>
+</body>
+</html>

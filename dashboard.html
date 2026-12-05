@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LockTalk — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="dash">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="#E83E83"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#E83E83" stroke-width="2.2" fill="none"/></svg>
+      LockTalk
+    </div>
+    <div class="profile">
+      <div class="avatar" style="width:34px;height:34px">🦊</div>
+      <div><div class="profile-name">You</div><div class="profile-id">brett_007</div></div>
+    </div>
+    <div class="navitem active">Chats</div>
+    <div class="navitem">Rooms</div>
+    <div class="navitem">Security Inspector</div>
+    <div class="navitem">Architecture</div>
+    <div class="navitem">Settings</div>
+    <a href="index.html" class="navitem logout">Logout</a>
+  </aside>
+
+  <section class="contacts">
+    <div class="contacts-head">
+      <span>Secure Comms</span>
+      <button class="btn btn-primary" style="padding:7px 12px;font-size:12.5px">+ New Chat</button>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-filter="all">All</button>
+      <button class="tab" data-filter="unread">Unread</button>
+    </div>
+    <div class="search-box">
+      <input id="search" type="text" placeholder="Search conversations">
+    </div>
+    <div class="contact-list" id="contactList"></div>
+  </section>
+
+  <section class="chat-panel">
+    <div class="chat-head">
+      <div class="chat-head-left">
+        <div class="avatar" id="chatAvatar" style="width:36px;height:36px"></div>
+        <div><div class="chat-title" id="chatName"></div><div class="chat-sub" id="chatSub"></div></div>
+      </div>
+      <span class="e2e-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="#D92F73"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#D92F73" stroke-width="2.4" fill="none"/></svg>
+        End-to-End Encrypted
+      </span>
+    </div>
+    <div class="messages" id="messages"></div>
+    <div class="composer">
+      <div class="icon-btn" aria-label="Attach file">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 13l6-6a3 3 0 1 1 4 4l-8 8a5 5 0 1 1-7-7l7-7" stroke="#777780" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <input id="draft" type="text" placeholder="Type a message…">
+      <div class="send-btn" id="sendBtn" aria-label="Send message">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l16-7-6 16-2-7-8-2z" fill="#fff"/></svg>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

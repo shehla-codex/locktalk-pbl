@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LockTalk — Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="brand">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="#E83E83"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#E83E83" stroke-width="2.2" fill="none"/></svg>
+    LockTalk
+  </a>
+  <nav class="navlinks">
+    <a href="index.html" class="active">Overview</a>
+    <span class="disabled">Architecture</span>
+    <span class="disabled">Blueprint</span>
+    <span class="disabled">Platform</span>
+  </nav>
+  <a href="login.html" class="btn btn-primary">Authenticate</a>
+</header>
+
+<section class="hero">
+  <span class="pill">AES-256-GCM Active</span>
+  <h1>Private Conversations.<br><span>Powerful Security.</span></h1>
+  <p>LockTalk is an end-to-end encrypted messaging platform with built-in AI threat detection — your conversations stay yours, and suspicious messages get flagged before you read them.</p>
+  <div class="hero-actions">
+    <a href="register.html" class="btn btn-primary">Start Secure Session →</a>
+    <a href="#features" class="btn btn-outline">Explore Security</a>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="card">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="#E83E83" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#E83E83" stroke-width="2" fill="none"/></svg>
+    <h3>End-to-End Encryption</h3>
+    <p>Every message is sealed with AES-256-GCM before it ever leaves your device.</p>
+  </div>
+  <div class="card">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.4" stroke="#E83E83" stroke-width="2"/><path d="M5 20c1.2-4 4-6 7-6s5.8 2 7 6" stroke="#E83E83" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    <h3>Zero-Knowledge Privacy</h3>
+    <p>Keys are generated and stored on your device only — we never see your plaintext.</p>
+  </div>
+  <div class="card">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z" stroke="#E83E83" stroke-width="2" fill="none"/></svg>
+    <h3>AI Threat Detection</h3>
+    <p>A lightweight model flags phishing, spam and abusive content as it arrives.</p>
+  </div>
+</section>
+
+<section class="stack">
+  <h2>Core Protocol Stack</h2>
+  <div class="stack-row"><span>Message Encryption</span><span>AES-256-GCM</span></div>
+  <div class="stack-row"><span>Key Exchange</span><span>X25519</span></div>
+  <div class="stack-row"><span>Threat Detection</span><span>Random Forest</span></div>
+</section>
+
+<footer>© 2026 LockTalk · Information Security PBL Project</footer>
+
+</body>
+</html>
