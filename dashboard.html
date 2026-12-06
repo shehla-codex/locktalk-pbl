@@ -7,9 +7,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script src="js/crypto-lib.js"></script>
 </head>
 <body>
-<div class="dash">
+
+<div class="auth-wrap" id="lockScreen">
+  <div class="auth-logo">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="#E83E83"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#E83E83" stroke-width="2.2" fill="none"/></svg>
+    <span style="font-size:19px;font-weight:800">LockTalk</span>
+  </div>
+  <div class="auth-card">
+    <h1>Unlock your session</h1>
+    <p class="auth-hint">Decrypts your private keys locally with real X25519 + Ed25519 + AES-256-GCM. Nothing is sent anywhere.</p>
+    <div class="field">
+      <label for="luid">User ID</label>
+      <input id="luid" type="text" placeholder="smith.matrix">
+    </div>
+    <div class="field">
+      <label for="lpw">Master Password</label>
+      <input id="lpw" type="password" placeholder="••••••••">
+    </div>
+    <p id="lockError" class="error-text" hidden></p>
+    <button id="unlockBtn" class="btn btn-primary" style="width:100%">Login</button>
+    <p class="switch-link">No identity yet? <a href="register.html">Register</a></p>
+  </div>
+  <p class="back-link"><a href="index.html">← Back to Overview</a></p>
+</div>
+
+<div class="dash" id="dashRoot" hidden>
 
   <aside class="sidebar">
     <div class="brand">
@@ -18,21 +43,22 @@
     </div>
     <div class="profile">
       <div class="avatar" style="width:34px;height:34px">🦊</div>
-      <div><div class="profile-name">You</div><div class="profile-id">brett_007</div></div>
+      <div><div class="profile-name" id="myName">You</div><div class="profile-id" id="myId"></div></div>
     </div>
     <div class="navitem active">Chats</div>
     <div class="navitem">Rooms</div>
     <div class="navitem">Security Inspector</div>
     <div class="navitem">Architecture</div>
     <div class="navitem">Settings</div>
-    <a href="index.html" class="navitem logout">Logout</a>
+    <a href="index.html" class="navitem logout" id="logoutLink">Logout</a>
   </aside>
 
   <section class="contacts">
     <div class="contacts-head">
       <span>Secure Comms</span>
-      <button class="btn btn-primary" style="padding:7px 12px;font-size:12.5px">+ New Chat</button>
+      <button class="btn btn-ghost" id="refreshBtn" style="padding:7px 10px;font-size:12px">↻ Refresh</button>
     </div>
+    <p style="font-size:11.5px;color:var(--text-2);padding:0 18px 10px;margin:0">Registered identities on this device. Open another browser tab (or ask a teammate) to register a second account and chat for real.</p>
     <div class="tabs">
       <button class="tab active" data-filter="all">All</button>
       <button class="tab" data-filter="unread">Unread</button>
@@ -49,11 +75,15 @@
         <div class="avatar" id="chatAvatar" style="width:36px;height:36px"></div>
         <div><div class="chat-title" id="chatName"></div><div class="chat-sub" id="chatSub"></div></div>
       </div>
-      <span class="e2e-badge">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="#D92F73"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#D92F73" stroke-width="2.4" fill="none"/></svg>
-        End-to-End Encrypted
-      </span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="tamperBtn" class="btn btn-outline" style="padding:7px 12px;font-size:11.5px;color:#b02a2a;border-color:#f0c9c9">Simulate Tamper Attack</button>
+        <span class="e2e-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="#D92F73"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#D92F73" stroke-width="2.4" fill="none"/></svg>
+          End-to-End Encrypted
+        </span>
+      </div>
     </div>
+    <div id="tamperBanner" style="background:#2b2b2b;color:#ffd4d4;font-size:12.5px;padding:10px 24px;font-family:monospace" hidden></div>
     <div class="messages" id="messages"></div>
     <div class="composer">
       <div class="icon-btn" aria-label="Attach file">

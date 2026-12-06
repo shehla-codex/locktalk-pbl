@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script src="js/crypto-lib.js"></script>
 </head>
 <body>
 <div class="auth-wrap">
@@ -17,7 +18,7 @@
 
   <div class="auth-card">
     <h1>Initialize Identity</h1>
-    <p class="auth-hint">Stage 1 preview — key generation is simulated here; Stage 2 wires this to real Web Crypto.</p>
+    <p class="auth-hint">Real X25519 + Ed25519 + RSA-2048 key pairs are generated in your browser via the Web Crypto API. Your master password never leaves this device.</p>
 
     <div class="field">
       <label for="name">Display Name</label>
@@ -35,7 +36,7 @@
     </div>
 
     <p id="error" class="error-text" hidden></p>
-    <div id="success" class="success-box" hidden>✓ Key pair generated locally (simulated in Stage 1).</div>
+    <div id="success" class="success-box" hidden></div>
     <button id="genBtn" class="btn btn-primary" style="width:100%">Generate Key Pairs</button>
 
     <p class="switch-link">Already initialized? <a href="login.html">Login</a></p>
@@ -47,20 +48,62 @@
   const err = document.getElementById('error');
   const ok = document.getElementById('success');
   const btn = document.getElementById('genBtn');
-  btn.addEventListener('click', () => {
+
+  btn.addEventListener('click', async () => {
     const name = document.getElementById('name').value.trim();
-    const uid = document.getElementById('uid').value.trim();
+    const uid = document.getElementById('uid').value.trim().toLowerCase();
     const pw = document.getElementById('pw').value;
     err.hidden = true; ok.hidden = true;
-    if (!name || !uid || !pw) { err.textContent = 'All fields are required.'; err.hidden = false; return; }
-    if (pw.length < 8) { err.textContent = 'Master password must be at least 8 characters.'; err.hidden = false; return; }
+
+    if (!name || !uid || !pw) { return showErr('All fields are required.'); }
+    if (pw.length < 8) { return showErr('Master password must be at least 8 characters.'); }
+    if (!/^[a-z0-9._-]{3,30}$/.test(uid)) { return showErr('User ID: lowercase letters, digits, dot, dash or underscore only.'); }
+
     btn.disabled = true; btn.textContent = 'Generating keys…';
-    setTimeout(() => {
+
+    if (!(await LockCrypto.supported())) {
+      btn.disabled = false; btn.textContent = 'Generate Key Pairs';
+      return showErr('This browser does not support X25519/Ed25519 in the Web Crypto API. Use a recent Chrome or Edge.');
+    }
+
+    const users = JSON.parse(localStorage.getItem('locktalk_users') || '[]');
+    if (users.some((u) => u.userId === uid)) {
+      btn.disabled = false; btn.textContent = 'Generate Key Pairs';
+      return showErr('That User ID is already taken.');
+    }
+
+    try {
+      const keys = await LockCrypto.genAll();
+      const wrap = await LockCrypto.deriveWrappingKey(pw, null);
+      const [wx, we, wr] = await Promise.all([
+        LockCrypto.wrapPriv(keys.x25519.privateKey, wrap.key),
+        LockCrypto.wrapPriv(keys.ed25519.privateKey, wrap.key),
+        LockCrypto.wrapPriv(keys.rsa.privateKey, wrap.key),
+      ]);
+      const [px, pe, pr] = await Promise.all([
+        LockCrypto.exportPub(keys.x25519.publicKey),
+        LockCrypto.exportPub(keys.ed25519.publicKey),
+        LockCrypto.exportPub(keys.rsa.publicKey),
+      ]);
+      const fp = await LockCrypto.fingerprint(pe);
+      users.push({
+        userId: uid, displayName: name, saltB64: wrap.saltB64,
+        pub: { x25519: px, ed25519: pe, rsa: pr },
+        wrapped: { x25519: wx, ed25519: we, rsa: wr },
+      });
+      localStorage.setItem('locktalk_users', JSON.stringify(users));
       btn.hidden = true;
       ok.hidden = false;
-      // Stage 1: no real cryptography yet — see project README for the staged plan.
-    }, 500);
+      ok.innerHTML = '✓ X25519 + Ed25519 + RSA-2048 key pairs generated locally.<br>' +
+        'Private keys encrypted with your master password (PBKDF2 → AES-256-GCM) and never leave this browser.<br>' +
+        '<span style="font-family:monospace;font-size:11.5px;font-weight:400;color:#25232A">Identity fingerprint: ' + fp + '</span>';
+    } catch (e) {
+      btn.disabled = false; btn.textContent = 'Generate Key Pairs';
+      showErr('Key generation failed: ' + e.message);
+    }
   });
+
+  function showErr(msg) { err.textContent = msg; err.hidden = false; }
 </script>
 </body>
 </html>
