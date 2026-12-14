@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LockTalk — Security Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/architecture.css">
+</head>
+<body>
+
+<header class="navbar">
+  <span class="brand">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="#E83E83"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#E83E83" stroke-width="2.2" fill="none"/></svg>
+    LockTalk
+  </span>
+  <nav class="navlinks">
+    <span>Overview</span>
+    <a href="architecture.html" class="active">Architecture</a>
+    <span>Blueprint</span>
+    <span>Platform</span>
+  </nav>
+</header>
+
+<section class="page-head">
+  <span class="pill">Contributed Module · Security Documentation</span>
+  <h1>Security Architecture &amp; Core Protocol Stack</h1>
+  <p>How LockTalk protects a message from the moment you type it to the moment it is read — and what each cryptographic building block is actually for.</p>
+</section>
+
+<section class="stack-grid">
+
+  <article class="tech-card">
+    <div class="tech-card-top">
+      <div class="tech-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" stroke="#E83E83" stroke-width="2" fill="none"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#E83E83" stroke-width="2" fill="none"/></svg>
+      </div>
+      <span class="status-badge status-live">● Implemented</span>
+    </div>
+    <h3 class="tech-name">AES-256-GCM</h3>
+    <p class="tech-purpose">Message Encryption</p>
+    <p class="tech-desc">A symmetric authenticated cipher. It encrypts the message content and, in the same step, produces an authentication tag — so decryption fails loudly if even one byte of the ciphertext was changed in transit.</p>
+    <div class="tech-meta"><span class="meta-dot"></span> 256-bit key · 96-bit nonce · 128-bit auth tag</div>
+  </article>
+
+  <article class="tech-card">
+    <div class="tech-card-top">
+      <div class="tech-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3" stroke="#E83E83" stroke-width="2"/><circle cx="16" cy="16" r="3" stroke="#E83E83" stroke-width="2"/><path d="M10.2 10.2L13.8 13.8" stroke="#E83E83" stroke-width="2"/></svg>
+      </div>
+      <span class="status-badge status-live">● Implemented</span>
+    </div>
+    <h3 class="tech-name">X25519</h3>
+    <p class="tech-purpose">Secure Key Exchange</p>
+    <p class="tech-desc">An elliptic-curve Diffie–Hellman exchange. Sender and recipient each combine their own private key with the other's public key and arrive at the identical shared secret — without that secret ever being transmitted.</p>
+    <div class="tech-meta"><span class="meta-dot"></span> Curve25519 · ECDH · forward-secrecy friendly</div>
+  </article>
+
+  <article class="tech-card">
+    <div class="tech-card-top">
+      <div class="tech-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z" stroke="#E83E83" stroke-width="2" fill="none"/><path d="M9 12l2 2 4-4" stroke="#E83E83" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="status-badge status-live">● Implemented</span>
+    </div>
+    <h3 class="tech-name">Ed25519</h3>
+    <p class="tech-purpose">Digital Signatures</p>
+    <p class="tech-desc">Every encrypted message is signed before it is sent. The recipient verifies the signature against the sender's known public key — proving who really sent it, and that the ciphertext wasn't swapped en route.</p>
+    <div class="tech-meta"><span class="meta-dot"></span> EdDSA · deterministic signatures</div>
+  </article>
+
+  <article class="tech-card">
+    <div class="tech-card-top">
+      <div class="tech-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#E83E83" stroke-width="2"/><path d="M8 12h8M12 8v8" stroke="#E83E83" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <span class="status-badge status-live">● Implemented</span>
+    </div>
+    <h3 class="tech-name">RSA-2048</h3>
+    <p class="tech-purpose">Identity Management</p>
+    <p class="tech-desc">A long-term identity key pair, generated once at registration. It exists alongside the X25519/Ed25519 keys and is reserved for identity-proving and key-wrapping roles as the platform grows.</p>
+    <div class="tech-meta"><span class="meta-dot"></span> 2048-bit modulus · OAEP padding</div>
+  </article>
+
+  <article class="tech-card">
+    <div class="tech-card-top">
+      <div class="tech-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18V6M9 18V9M14 18v-5M19 18V4" stroke="#E83E83" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <span class="status-badge status-planned">○ Planned — Stage 3</span>
+    </div>
+    <h3 class="tech-name">Scikit-learn Random Forest</h3>
+    <p class="tech-purpose">AI Threat Detection</p>
+    <p class="tech-desc">A lightweight classifier that will inspect message text <em>after</em> decryption, on the recipient's own device, flagging likely phishing, spam, or abusive content before it is shown.</p>
+    <div class="tech-meta"><span class="meta-dot"></span> Client-side only · runs after decryption</div>
+  </article>
+
+  <article class="tech-card" style="background:var(--pink-soft); border-color:transparent">
+    <div class="tech-card-top">
+      <div class="tech-icon" style="background:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z" stroke="#D92F73" stroke-width="2" fill="none"/></svg></div>
+    </div>
+    <h3 class="tech-name" style="color:var(--pink-deep)">Why five, not one</h3>
+    <p class="tech-desc" style="color:var(--pink-deep)">LockTalk never substitutes one primitive for another's job: X25519 only agrees on a secret, AES only hides content, Ed25519 only proves origin, RSA only protects identity. Keeping them separate means a weakness in one never compromises the rest.</p>
+  </article>
+
+</section>
+
+<section class="diagram-section">
+  <h2>How one message travels</h2>
+  <p class="diagram-sub">Click a step to see what happens there. AI Threat Detection runs separately, after decryption — never inside the encryption path.</p>
+
+  <div class="flow" id="flow">
+    <div class="flow-step" data-detail="The sender writes a plaintext message in the chat composer. Nothing has been encrypted yet — this only exists on the sender's own device.">
+      <div class="tech-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.4" stroke="#E83E83" stroke-width="2"/><path d="M5 20c1.2-4 4-6 7-6s5.8 2 7 6" stroke="#E83E83" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="flow-step-title">Sender</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step" data-detail="Sender and recipient each already hold their own private key and the other's public key. X25519 (ECDH) combines them into one shared secret, which is then run through a KDF to get a uniform AES key.">
+      <div class="tech-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3" stroke="#E83E83" stroke-width="2"/><circle cx="16" cy="16" r="3" stroke="#E83E83" stroke-width="2"/><path d="M10.2 10.2L13.8 13.8" stroke="#E83E83" stroke-width="2"/></svg></div>
+      <div class="flow-step-title">X25519 Key Exchange</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step" data-detail="The plaintext is sealed with AES-256-GCM under the shared key, using a fresh random nonce. The output is ciphertext plus an authentication tag — unreadable without the key, and tamper-evident.">
+      <div class="tech-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" stroke="#E83E83" stroke-width="2" fill="none"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#E83E83" stroke-width="2" fill="none"/></svg></div>
+      <div class="flow-step-title">AES-256-GCM Encryption</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step" data-detail="Only the ciphertext, nonce, and a signature travel over the network or through the relay. At no point does readable message content leave the sender's device.">
+      <div class="tech-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" stroke="#E83E83" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="flow-step-title">Encrypted Transmission</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step" data-detail="Before decrypting, the recipient checks the Ed25519 signature against the sender's known public key. If it doesn't match, the message is rejected outright — it is never decrypted or shown.">
+      <div class="tech-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z" stroke="#E83E83" stroke-width="2" fill="none"/><path d="M9 12l2 2 4-4" stroke="#E83E83" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="flow-step-title">Ed25519 Signature Verification</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step" data-detail="With a valid signature confirmed, the recipient derives the same AES key (via their own private key + the sender's public key) and decrypts the message locally.">
+      <div class="tech-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="#E83E83"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#E83E83" stroke-width="2" fill="none"/></svg></div>
+      <div class="flow-step-title">Recipient Decryption</div>
+    </div>
+  </div>
+
+  <p class="flow-detail" id="flowDetail">Click any step above to see what happens there.</p>
+
+  <div class="branch-wrap">
+    <div class="branch-line"></div>
+    <div class="ai-branch">
+      <div class="tech-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18V6M9 18V9M14 18v-5M19 18V4" stroke="#E83E83" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="ai-branch-text"><b>AI Threat Detection</b> — a separate analysis step that runs only after the message above is decrypted on the recipient's device. It never sees other users' ciphertext, and it is not part of the encryption or signature path.</div>
+    </div>
+  </div>
+</section>
+
+<div class="server-note">
+  <h3>Where does the server fit in?</h3>
+  <p>A relay server (or, in this prototype, the browser's own local storage standing in for one) only ever stores two things: each user's <strong>public</strong> keys, and message <strong>ciphertext</strong>. Both are meaningless without the recipient's private key, which never leaves their device.</p>
+  <p>That means the server cannot read message content — not by design choice, but because it is never given anything capable of decrypting it. Compromising the server would expose metadata (who messaged whom, when) but not plaintext.</p>
+</div>
+
+<footer>© 2026 LockTalk · Security Architecture module — contributed component</footer>
+
+<script src="js/architecture.js"></script>
+</body>
+</html>
