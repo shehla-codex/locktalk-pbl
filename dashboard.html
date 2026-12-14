@@ -8,6 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/crypto-lib.js"></script>
+<script src="js/model-data.js"></script>
+<script src="js/threat-detector.js"></script>
 </head>
 <body>
 
@@ -45,28 +47,38 @@
       <div class="avatar" style="width:34px;height:34px">🦊</div>
       <div><div class="profile-name" id="myName">You</div><div class="profile-id" id="myId"></div></div>
     </div>
-    <div class="navitem active">Chats</div>
+    <div class="navitem active" id="navChats" style="cursor:pointer">Chats</div>
     <div class="navitem">Rooms</div>
-    <div class="navitem">Security Inspector</div>
-    <div class="navitem">Architecture</div>
+    <div class="navitem" id="navInspector" style="cursor:pointer">Security Inspector</div>
+    <div class="navitem" id="navReports" style="cursor:pointer">Reports</div>
+    <a href="friend-contribution/security-architecture/architecture.html" class="navitem" style="display:block">Architecture</a>
     <div class="navitem">Settings</div>
     <a href="index.html" class="navitem logout" id="logoutLink">Logout</a>
   </aside>
 
   <section class="contacts">
-    <div class="contacts-head">
-      <span>Secure Comms</span>
-      <button class="btn btn-ghost" id="refreshBtn" style="padding:7px 10px;font-size:12px">↻ Refresh</button>
+    <div id="chatsView">
+      <div class="contacts-head">
+        <span>Secure Comms</span>
+        <button class="btn btn-ghost" id="refreshBtn" style="padding:7px 10px;font-size:12px">↻ Refresh</button>
+      </div>
+      <p style="font-size:11.5px;color:var(--text-2);padding:0 18px 10px;margin:0">Registered identities on this device. Open another browser tab (or ask a teammate) to register a second account and chat for real.</p>
+      <div class="search-box">
+        <input id="search" type="text" placeholder="Search conversations">
+      </div>
+      <div class="contact-list" id="contactList"></div>
     </div>
-    <p style="font-size:11.5px;color:var(--text-2);padding:0 18px 10px;margin:0">Registered identities on this device. Open another browser tab (or ask a teammate) to register a second account and chat for real.</p>
-    <div class="tabs">
-      <button class="tab active" data-filter="all">All</button>
-      <button class="tab" data-filter="unread">Unread</button>
+
+    <div id="inspectorView" hidden style="height:100%;display:flex;flex-direction:column">
+      <div class="contacts-head"><span>Security Inspector</span></div>
+      <p id="inspectorEmpty" style="font-size:12px;color:var(--text-2);padding:0 18px">Click any message bubble in the conversation to inspect it here \u2014 sender, encryption, signature and AI analysis.</p>
+      <div id="inspectorDetail" hidden style="padding:0 18px 18px;overflow-y:auto;flex:1"></div>
     </div>
-    <div class="search-box">
-      <input id="search" type="text" placeholder="Search conversations">
+
+    <div id="reportsView" hidden style="height:100%;overflow-y:auto;padding:14px 16px">
+      <div class="contacts-head" style="padding:0 0 10px"><span>Security Reports</span></div>
+      <div id="reportsContent"></div>
     </div>
-    <div class="contact-list" id="contactList"></div>
   </section>
 
   <section class="chat-panel">
@@ -84,6 +96,7 @@
       </div>
     </div>
     <div id="tamperBanner" style="background:#2b2b2b;color:#ffd4d4;font-size:12.5px;padding:10px 24px;font-family:monospace" hidden></div>
+    <div id="modelInfoBar" style="font-size:11px;color:#777780;padding:6px 24px;background:#F3F4F6" hidden></div>
     <div class="messages" id="messages"></div>
     <div class="composer">
       <div class="icon-btn" aria-label="Attach file">
