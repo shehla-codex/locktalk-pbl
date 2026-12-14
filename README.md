@@ -23,7 +23,7 @@ Most chat applications either trust the server with your messages or do not encr
 - After decryption, a **locally running AI model** checks the message for phishing patterns. No plaintext is sent anywhere for analysis.
 - A **Security Inspector** and **Security Reports** make every guarantee visible, instead of hiding the cryptography behind a plain chat screen.
 
-> **Live demo:** https://shehla-codex.github.io/locktalk-pbl/ (use a current Chrome or Edge browser)
+> **Live demo:** https://shehla-codex.github.io/locktalk-pbl/
 
 ---
 
